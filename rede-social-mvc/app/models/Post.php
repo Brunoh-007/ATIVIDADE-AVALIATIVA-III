@@ -7,7 +7,6 @@ class Post {
         $this->db = $conexao;
     }
 
-    // 📝 Função para criar e salvar uma nova publicação no banco
     public function criar($usuario_id, $conteudo) {
         $usuario_id = (int)$usuario_id;
         $conteudo = trim($conteudo);
@@ -23,7 +22,6 @@ class Post {
         return false;
     }
 
-    // 🏠 Função do Feed: Puxa todos os posts e também os seus respectivos comentários
     public function listarFeed($usuario_logado_id) {
         $usuario_logado_id = (int)$usuario_logado_id;
         
@@ -39,7 +37,6 @@ class Post {
         $posts = [];
         if ($resultado) {
             while ($linha = $resultado->fetch_assoc()) {
-                // 💬 BUSCA AUTOMÁTICA: Pega os comentários deste post específico e anexa a ele
                 $linha['comentarios'] = $this->buscarComentariosPorPost($linha['id']);
                 $posts[] = $linha;
             }
@@ -47,7 +44,6 @@ class Post {
         return $posts;
     }
 
-    // 👤 Função do Perfil: Puxa apenas os posts de um usuário específico (com comentários inclusos)
     public function listarPorUsuario($perfil_usuario_id, $usuario_logado_id) {
         $perfil_usuario_id = (int)$perfil_usuario_id;
         $usuario_logado_id = (int)$usuario_logado_id;
@@ -65,7 +61,6 @@ class Post {
         $posts = [];
         if ($resultado) {
             while ($linha = $resultado->fetch_assoc()) {
-                // 💬 Anexa os comentários do post no perfil do usuário também
                 $linha['comentarios'] = $this->buscarComentariosPorPost($linha['id']);
                 $posts[] = $linha;
             }
@@ -73,14 +68,12 @@ class Post {
         return $posts;
     }
 
-    // ✨ NOVA FUNÇÃO: Salva o comentário enviado pelo usuário no banco de dados (Padrão MySQLi)
-    // ✨ FUNÇÃO ATUALIZADA: Utilizando 'conteudo' em vez de 'texto'
+    
     public function adicionarComentario($usuario_id, $post_id, $texto) {
         $usuario_id = (int)$usuario_id;
         $post_id = (int)$post_id;
         $texto = trim($texto);
 
-        // Alterado de 'texto' para 'conteudo' no comando SQL
         $sql = "INSERT INTO comentarios (usuario_id, post_id, conteudo, created_at) VALUES (?, ?, ?, NOW())";
         
         if ($stmt = $this->db->prepare($sql)) {
@@ -92,11 +85,9 @@ class Post {
         return false;
     }
 
-    // ✨ FUNÇÃO ATUALIZADA: Utilizando 'conteudo' em vez de 'texto'
     private function buscarComentariosPorPost($post_id) {
         $post_id = (int)$post_id;
         
-        // Alterado c.texto para c.conteudo no comando SQL
         $sql = "SELECT c.id, c.usuario_id, c.post_id, c.conteudo, c.created_at, u.username, u.nome 
                 FROM comentarios c 
                 JOIN usuarios u ON c.usuario_id = u.id 

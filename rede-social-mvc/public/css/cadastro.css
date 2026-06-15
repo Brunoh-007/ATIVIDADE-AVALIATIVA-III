@@ -13,7 +13,6 @@ body{
     background: #f2f2f2;
 }
 
-/* CONTAINER PRINCIPAL */
 .login-container{
     display: flex;
     align-items: center;
@@ -21,7 +20,6 @@ body{
     width: 100%;
 }
 
-/* CAIXA DO FORM */
 .login-box{
     border: 2px solid rgba(116, 110, 110, 0.08);
     background-color: #fff;
@@ -31,14 +29,12 @@ body{
     width: 400px;
 }
 
-/* TÍTULO */
 .login-box h2{
     text-align: center;
     margin-bottom: 20px;
     color: #333;
 }
 
-/* INPUTS */
 .input-box{
     display: flex;
     flex-direction: column;
@@ -62,13 +58,11 @@ body{
     font-size: 14px;
 }
 
-/* EFEITO AO CLICAR */
 .input-box input:focus,
 .input-box select:focus{
     border-color: #2738F5;
 }
 
-/* BOTÃO */
 .login-btn{
     width: 100%;
     padding: 12px;
@@ -81,12 +75,10 @@ body{
     transition: 0.3s;
 }
 
-/* HOVER DO BOTÃO */
 .login-btn:hover{
     background-color: #1c2edb;
 }
 
-/* MENSAGENS */
 p{
     text-align: center;
     font-size: 14px;

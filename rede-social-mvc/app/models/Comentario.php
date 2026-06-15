@@ -6,7 +6,6 @@ class Comentario {
         $this->db = $conexao;
     }
 
-    // Salva o comentário no banco de dados
     public function criar($post_id, $usuario_id, $conteudo) {
         $sql = "INSERT INTO comentarios (post_id, usuario_id, conteudo) VALUES (?, ?, ?)";
         if ($stmt = $this->db->prepare($sql)) {
@@ -18,7 +17,6 @@ class Comentario {
         return false;
     }
 
-    // Lista os comentários de um post específico trazendo os dados de quem comentou
     public function listarPorPost($post_id) {
         $sql = "SELECT c.*, u.nome, u.username, u.foto 
                 FROM comentarios c 

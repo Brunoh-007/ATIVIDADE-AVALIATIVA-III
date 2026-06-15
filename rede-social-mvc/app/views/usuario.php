@@ -1,6 +1,5 @@
 <?php
-// 🛡️ TRAVA DE SEGURANÇA: Se o Controller não enviou os dados do usuário,
-// a página não carrega e manda o navegador direto para o feed, evitando o erro na tela.
+
 if (!isset($usuarioPerfil) || empty($usuarioPerfil)) {
     header("Location: /rede-social-mvc/feed");
     exit;

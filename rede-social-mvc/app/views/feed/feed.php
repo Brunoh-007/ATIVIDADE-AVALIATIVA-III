@@ -111,12 +111,12 @@
 document.addEventListener("DOMContentLoaded", function() {
     document.querySelectorAll('.js-btn-coment').forEach(botao => {
         botao.addEventListener('click', function() {
-            // Encontra o container do post atual
+            
             const container = this.closest('.container2');
-            // Seleciona a caixa de comentários deste post específico
+            
             const secao = container.querySelector('.secao-comentarios');
             
-            // Alterna a exibição entre bloco (visível) e nenhum (oculto)
+            
             if (secao.style.display === 'none' || secao.style.display === '') {
                 secao.style.display = 'block';
             } else {

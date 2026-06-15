@@ -1,8 +1,7 @@
 <?php
 require_once __DIR__ . '/../models/Usuario.php';
 require_once __DIR__ . '/../models/Post.php';
-require_once __DIR__ . '/../models/Comentario.php'; // Adicionado o Model de comentário
-
+require_once __DIR__ . '/../models/Comentario.php'; 
 class PerfilController {
     private $db;
     private $usuarioModel;
@@ -13,10 +12,9 @@ class PerfilController {
         $this->db = $conexao;
         $this->usuarioModel = new Usuario($conexao);
         $this->postModel = new Post($conexao);
-        $this->comentarioModel = new Comentario($conexao); // Instanciado
+        $this->comentarioModel = new Comentario($conexao); 
     }
 
-    // Rota: /perfil (Meu Perfil)
     public function meuPerfil() {
         if (!isset($_SESSION["usuario_logado"])) {
             header("Location: /rede-social-mvc/");
@@ -63,7 +61,6 @@ class PerfilController {
 
         $meusPosts = $this->postModel->listarPorUsuario($usuarioLogado['id'], $usuarioLogado['id']);
 
-        // 💬 INJEÇÃO DE COMENTÁRIOS: Carrega comentários dos posts no meu perfil
         foreach ($meusPosts as &$p) {
             $p['comentarios'] = $this->comentarioModel->listarPorPost($p['id']);
         }
@@ -71,7 +68,6 @@ class PerfilController {
         require_once __DIR__ . '/../views/perfil.php';
     }
 
-    // Rota: /configuracoes
     public function configuracoes() {
         if (!isset($_SESSION["usuario_logado"])) {
             header("Location: /rede-social-mvc/");
@@ -112,7 +108,6 @@ class PerfilController {
         require_once __DIR__ . '/../views/configuracoes.php';
     }
 
-    // Rota: /seguir
     public function processarSeguir() {
         if (!isset($_SESSION["usuario_logado"]) || $_SERVER["REQUEST_METHOD"] !== "POST") {
             header("Location: /rede-social-mvc/");
@@ -145,7 +140,6 @@ class PerfilController {
         exit;
     }
 
-    // Rota: /usuario?id=X (Perfil de Outros Usuários)
     public function perfilAlheio() {
         if (!isset($_SESSION["usuario_logado"])) {
             header("Location: /rede-social-mvc/");
@@ -190,7 +184,6 @@ class PerfilController {
 
         $postsPerfil = $this->postModel->listarPorUsuario($idPerfil, $usuarioLogado['id']);
 
-        // 💬 INJEÇÃO DE COMENTÁRIOS: Carrega comentários dos posts do perfil alheio visitado
         foreach ($postsPerfil as &$p) {
             $p['comentarios'] = $this->comentarioModel->listarPorPost($p['id']);
         }

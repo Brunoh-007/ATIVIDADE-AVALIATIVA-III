@@ -10,7 +10,6 @@ class AuthController {
         $this->usuarioModel = new Usuario($conexao);
     }
 
-    // Rota: / (Login)
     public function login() {
         $erro = "";
 
@@ -36,7 +35,6 @@ class AuthController {
         require_once __DIR__ . '/../views/auth/login.php';
     }
 
-    // Rota: /cadastro
     public function cadastro() {
         $erro = "";
         $sucesso = "";
@@ -89,7 +87,6 @@ class AuthController {
         require_once __DIR__ . '/../views/auth/cadastro.php';
     }
 
-    // Rota: /logout
     public function logout() {
         unset($_SESSION["usuario_logado"]);
         session_destroy();

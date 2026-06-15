@@ -11,8 +11,8 @@ class BuscarController {
     }
 
     public function index() {
-        // 🔒 Proteção de sessão
-        if (!isset($_SESSION["usuario_logado"])) {
+
+    if (!isset($_SESSION["usuario_logado"])) {
             header("Location: /rede-social-mvc/");
             exit;
         }
@@ -22,15 +22,12 @@ class BuscarController {
         $usuarios = [];
 
         if (!empty($termoBusca)) {
-            // Sintaxe MySQLi com Prepared Statements
             $sql = "SELECT id, nome, username, foto FROM usuarios WHERE id != ? AND (nome LIKE ? OR username LIKE ?) ORDER BY nome ASC";
             if ($stmt = $this->db->prepare($sql)) {
                 $likeTermo = "%" . $termoBusca . "%";
-                // 'i' para inteiro (id), 's' para string (nome e username)
                 $stmt->bind_param("iss", $usuarioLogado['id'], $likeTermo, $likeTermo);
                 $stmt->execute();
                 
-                // Pega o resultado do MySQLi
                 $resultado = $stmt->get_result();
                 $usuarios = $resultado->fetch_all(MYSQLI_ASSOC);
                 $stmt->close();
@@ -47,8 +44,7 @@ class BuscarController {
             }
         }
 
-        // Renderiza a view correta
-        // Remova o "usuarios/" do caminho se o arquivo estiver direto na raiz de views
+       
 require_once __DIR__ . '/../views/buscar_usuarios.php'; 
     }
 }
