@@ -1,0 +1,319 @@
+*{
+font-family: "Poppins", sans-serif;
+margin:0;
+padding:0;
+box-sizing:border-box;
+
+}
+
+body{
+background:#f2f2f2;
+display:flex;
+}
+
+
+.navega{
+flex-direction:column;
+justify-content:center;   
+align-items:center;      
+gap:40px;
+width:80px;
+height:100vh;
+background:white;
+border-right:1px solid #ddd;
+position:fixed;
+display:flex;
+                     
+}
+
+.navega button{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:50px;
+    height:50px;
+    border-radius:50%;
+    border:none;
+    background:#f2f2f2;
+    cursor:pointer;
+    transition:0.3s;
+    ;
+}
+
+
+.navega button span{
+font-size:28px;
+transition:0.3s;
+}
+
+
+.btn-like {
+    cursor: pointer;
+    border: none;
+    background: none;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.btn-like.liked {
+    color: red;
+    font-weight: bold;
+}
+
+
+.navega button:hover{
+background:#ddd;
+transform:scale(1.1);
+}
+
+
+.container{
+margin-top:50px;
+margin-left:25%;
+width:50%;
+display:flex;
+flex-direction:column;
+align-items:center;
+padding:40px 0;
+ 
+}
+
+
+.post-user{
+width:900px;
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 0 5px rgba(0,0,0,0.1);
+margin-bottom:20px;
+}
+
+.perfil{
+display:flex;
+align-items:center;
+gap:15px;
+}
+
+.ftusuario img{
+width:70px;
+height:70px;
+border-radius:50%;
+background:#ccc;
+}
+
+.username{
+font-weight:bold;
+}
+
+
+
+.\@user{
+font-size:14px;
+color:gray;
+}
+
+
+
+.post-box{
+margin-top:15px;
+}
+
+
+
+.post-box textarea{
+width:100%;
+padding:10px;
+border-radius:8px;
+border:1px solid #ccc;
+resize:none;
+}
+
+.post-btn{
+margin-top:10px;
+background:#2738F5;
+color:white;
+border:none;
+padding:8px 15px;
+border-radius:5px;
+cursor:pointer;
+}
+
+.bnt-edit{
+    margin-left: auto;
+}
+
+.bnt-edit button {
+border: none;
+padding: 12px;
+border-radius: 10px;
+background-color: #2738F5;
+color: white;
+cursor: pointer;
+}
+
+
+
+.container2{
+width:900px;
+background:white;
+padding:20px;
+border-radius:12px;
+box-shadow:0 4px 10px rgba(0,0,0,0.08);
+margin-top:20px;
+}
+
+
+
+.post-user2{
+display:flex;
+align-items:center;
+gap:12px;
+}
+
+.post-user2 img{
+width:50px;
+height:50px;
+border-radius:50%;
+object-fit:cover;
+}
+
+.user-info{
+display:flex;
+flex-direction:column;
+}
+
+.user2{
+font-weight:bold;
+font-size:15px;
+}
+
+.user-arroba{
+font-size:13px;
+color:gray;
+}
+
+
+
+.post-content{
+margin:15px 0;
+font-size:15px;
+}
+
+
+
+.bnt-reacao{
+display:flex;
+gap:15px;
+}
+
+.bnt-reacao button{
+background:#f2f2f2;
+border:none;
+padding:8px 12px;
+border-radius:25px;
+cursor:pointer;
+font-size:14px;
+display:flex;
+align-items:center;
+gap:6px;
+transition:0.3s;
+}
+
+
+.btn-like{
+color:black;
+}
+
+.btn-like:hover{
+background:#ffe6f0;
+transform:scale(1.15);
+}
+
+.btn-coment{
+color:black;
+}
+
+.btn-coment:hover{
+background:#e3f2fd;
+transform:scale(1.15);
+}
+
+
+/* A PARTIR DAQUI COMEÇA A ESTILIZAÇÃO DA PAGINA DE LOGIN */
+
+
+.login-container{
+    width:100%;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.login-box{
+    width:350px;
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.08);
+    text-align:center;
+}
+
+.login-box h2{
+    margin-bottom:20px;
+}
+
+.input-box{
+    text-align:left;
+    margin-bottom:15px;
+}
+
+.input-box label{
+    font-size:14px;
+    color:gray;
+}
+
+.input-box input{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    outline:none;
+
+}
+
+.input-bnt{
+    display: flex;
+    margin-top: 20px;
+    justify-content: space-between ;
+    width: 350px;
+    
+}
+.input-bnt label{
+
+    font-size: 10px;
+}
+.input-box input:focus{
+    border:1px solid black;
+}
+
+.login-btn{
+    width:100%;
+    padding:10px;
+    background:black;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.login-btn:hover{
+    transform:scale(1.05);
+    background:#333;
+}
+
+
+
+
